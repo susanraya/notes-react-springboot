@@ -7,7 +7,11 @@ Pushes to `main` run `.github/workflows/deploy.yml`, which builds the API image 
 <!-- sdlc:auto:end how-it-deploys -->
 
 <!-- sdlc:auto:start environments -->
-_No environments recorded._
+| Name | Service | Runtime | Scaling | Environment |
+|---|---|---|---|---|
+| SPA static hosting | Amazon S3 + CloudFront | Static files (React 19 build) | CDN-served static content; no app scaling needed | dev |
+| Spring Boot service | AWS Elastic Beanstalk (single small instance) | JVM 21, Spring Boot 4.1 | Single instance; health endpoint only | dev |
+| PostgreSQL | Amazon RDS for PostgreSQL 16 | PostgreSQL 16 | Smallest instance; provisioned empty | dev |
 <!-- sdlc:auto:end environments -->
 
 <!-- sdlc:auto:start live -->
@@ -15,5 +19,12 @@ _Not deployed yet._
 <!-- sdlc:auto:end live -->
 
 <!-- sdlc:auto:start topology -->
-_No deployment topology recorded._
+```mermaid
+graph LR
+  n_SPA_static_hosting["SPA static hosting<br/>Amazon S3 + CloudFront"]
+  n_Spring_Boot_service["Spring Boot service<br/>AWS Elastic Beanstalk (single small instance)"]
+  n_PostgreSQL["PostgreSQL<br/>Amazon RDS for PostgreSQL 16"]
+  n_SPA_static_hosting -->|"HTTPS"| n_Spring_Boot_service
+  n_Spring_Boot_service -->|"TCP/TLS"| n_PostgreSQL
+```
 <!-- sdlc:auto:end topology -->
